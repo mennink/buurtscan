@@ -1,0 +1,75 @@
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+	<!-- Neighborhood Stats -->
+	<div class="card bg-base-100 shadow">
+		<div class="card-body">
+			<h3 class="card-title text-lg">📊 Demographics</h3>
+			<div class="stats stats-vertical shadow">
+				<div class="stat">
+					<div class="stat-title">Population</div>
+					<div class="stat-value">{{ .Population }}</div>
+				</div>
+				<div class="stat">
+					<div class="stat-title">Average Income</div>
+					<div class="stat-value">€{{ .AverageIncome }}</div>
+				</div>
+				<div class="stat">
+					<div class="stat-title">Unemployment</div>
+					<div class="stat-value">{{ .UnemploymentRate }}%</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Eco Factors -->
+	<div class="card bg-base-100 shadow">
+		<div class="card-body">
+			<h3 class="card-title text-lg">🌱 Sustainability</h3>
+			<div class="space-y-2">
+				<div class="flex justify-between">
+					<span>Air Quality</span>
+					<span class="badge badge-success">{{ .AirQuality }}</span>
+				</div>
+				<div class="flex justify-between">
+					<span>Green Cover</span>
+					<span class="badge badge-info">{{ .GreenCover }}%</span>
+				</div>
+				<div class="flex justify-between">
+					<span>Noise Level</span>
+					<span class="badge badge-warning">{{ .NoiseLevel }}</span>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Property Stats -->
+	<div class="card bg-base-100 shadow">
+		<div class="card-body">
+			<h3 class="card-title text-lg">🏠 Real Estate</h3>
+			<div class="stats stats-vertical shadow">
+				<div class="stat">
+					<div class="stat-title">Avg House Price</div>
+					<div class="stat-value">€{{ .AverageHousePrice }}</div>
+				</div>
+				<div class="stat">
+					<div class="stat-title">Avg House Age</div>
+					<div class="stat-value">{{ .AverageHouseAge }} yrs</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Nearby Amenities -->
+	<div class="card bg-base-100 shadow">
+		<div class="card-body">
+			<h3 class="card-title text-lg">📍 Nearby</h3>
+			<div class="space-y-2">
+				{{ range .Amenities }}
+				<div class="flex justify-between items-center p-2 bg-base-200 rounded">
+					<span>{{ .Name }}</span>
+					<span class="text-xs">{{ .Distance }}m</span>
+				</div>
+				{{ end }}
+			</div>
+		</div>
+	</div>
+</div>

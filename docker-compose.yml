@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    container_name: buurtscan-db
+    environment:
+      POSTGRES_USER: buurtscan
+      POSTGRES_PASSWORD: buurtscan
+      POSTGRES_DB: buurtscan
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+    networks:
+      - buurtscan-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U buurtscan"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: buurtscan-app
+    environment:
+      DATABASE_URL: postgres://buurtscan:buurtscan@postgres:5432/buurtscan
+      PORT: 8080
+      ENVIRONMENT: development
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - buurtscan-network
+    volumes:
+      - ./backend:/app/backend
+      - ./frontend:/app/frontend
+    command: sh -c "cd /app && go run ./cmd/server"
+
+volumes:
+  postgres_data:
+
+networks:
+  buurtscan-network:
+    driver: bridge

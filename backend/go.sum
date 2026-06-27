@@ -1,0 +1,4 @@
+github.com/joho/godotenv v1.5.1 h1:7eLL/wHHaPO7XwohBj2SVaSRvyGo/MfVcbqPPpnHFc=
+github.com/joho/godotenv v1.5.1/go.mod h1:f4LDr5Voq0i2e/R5DDNOoa2zzDfwtkxj2f9QxgqguE=
+github.com/lib/pq v1.10.9 h1:YXG7RB+JIjhP29X+OtkiDnYaXQsF4g+t8z5rSMCG24=
+github.com/lib/pq v1.10.9/go.mod h1:AlVSvNtO6s/aSRCW4+UFxKKDJjUZiFdf3dr7zJZu0Y=

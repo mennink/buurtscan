@@ -1,0 +1,81 @@
+/* BuurtScan Custom Styles */
+
+:root {
+	--primary-color: #4f46e5;
+	--secondary-color: #10b981;
+	--success-color: #10b981;
+}
+
+body {
+	font-family: 'Inter', sans-serif;
+	line-height: 1.6;
+}
+
+/* Smooth transitions for HTMX swaps */
+.htmx-settling {
+	opacity: 1;
+}
+
+.htmx-swapping {
+	opacity: 0;
+	transition: opacity 200ms ease-out;
+}
+
+.htmx-settling {
+	opacity: 1;
+	transition: opacity 200ms ease-in;
+}
+
+/* Address autocomplete styling */
+.address-suggestion {
+	padding: 1rem;
+	border-bottom: 1px solid #e5e7eb;
+	cursor: pointer;
+	transition: background-color 200ms;
+}
+
+.address-suggestion:hover {
+	background-color: #f3f4f6;
+}
+
+/* Card animations */
+.card {
+	animation: fadeIn 300ms ease-in-out;
+}
+
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+/* Loading state */
+.htmx-request .htmx-indicator {
+	display: inline;
+}
+
+.htmx-request.htmx-indicator {
+	display: none;
+}
+
+/* Badge colors for sustainability */
+.badge-excellent {
+	@apply badge badge-success;
+}
+
+.badge-good {
+	@apply badge badge-info;
+}
+
+.badge-moderate {
+	@apply badge badge-warning;
+}
+
+.badge-poor {
+	@apply badge badge-error;
+}

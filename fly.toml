@@ -1,0 +1,55 @@
+# Fly.io Configuration for BuurtScan
+app = "buurtscan"
+primary_region = "ams"  # Amsterdam region (closest to Netherlands)
+
+[build]
+dockerfile = "Dockerfile"
+
+[env]
+ENVIRONMENT = "production"
+
+[http_service]
+internal_port = 8080
+force_https = true
+auto_stop_machines = true
+auto_start_machines = true
+
+[[services]]
+protocol = "tcp"
+internal_port = 8080
+processes = ["app"]
+
+[services.ports]
+port = 80
+handlers = ["http"]
+force_https = true
+
+[services.ports]
+port = 443
+handlers = ["tls", "http"]
+
+# Machine sizing
+[build.args]
+BUILDER = "docker"
+
+[[vm]]
+memory = "512mb"
+cpus = 1
+
+# Database configuration (using Fly Postgres)
+[[services.http_checks]]
+interval = 30000
+timeout = 5000
+grace_period = "5s"
+method = "GET"
+path = "/"
+protocol = "http"
+tls_skip_verify = false
+
+# Scaling
+[deploy]
+release_command = "go run ./cmd/server"
+
+[[processes]]
+type = "app"
+cmd = "./server"

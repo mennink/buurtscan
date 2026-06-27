@@ -1,0 +1,35 @@
+<div class="card bg-base-100 shadow-xl">
+	<div class="card-body">
+		<h2 class="card-title">{{ .Street }} {{ .Number }}</h2>
+		<p class="text-lg font-semibold">{{ .Postcode }} {{ .City }}</p>
+		
+		<div class="divider my-2"></div>
+
+		<div class="grid grid-cols-2 gap-4 mb-4">
+			<div class="stat">
+				<div class="stat-title">Building Year</div>
+				<div class="stat-value">{{ .BuildingYear }}</div>
+			</div>
+			<div class="stat">
+				<div class="stat-title">Surface Area</div>
+				<div class="stat-value">{{ .SurfaceArea }} m²</div>
+			</div>
+		</div>
+
+		<!-- Energy Label -->
+		<div class="alert alert-info mb-4">
+			<span>Energy Label: <strong>{{ .EnergyLabel }}</strong></span>
+		</div>
+
+		<button 
+			class="btn btn-primary w-full"
+			hx-get="/api/neighborhood/{{ .Postcode }}"
+			hx-target="#neighborhood-results"
+			hx-swap="innerHTML"
+		>
+			View Neighborhood Info
+		</button>
+	</div>
+</div>
+
+<div id="neighborhood-results" class="mt-4"></div>
